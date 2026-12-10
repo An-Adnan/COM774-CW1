@@ -7,6 +7,9 @@ import platform
 import time
 from pathlib import Path
 
+import json
+from quality_gate import check_candidate
+
 import mlflow
 import mlflow.sklearn
 import numpy as np
@@ -186,7 +189,14 @@ def main():
     print(comparison[['model', 'accuracy', 'macro_f1', 'top3_accuracy']].to_string(index=False,
                                                                                 float_format='%.3f'))
     print('Best in this batch by validation macro-F1:', comparison.iloc[0]['model'])
-    print('Saved comparison.csv and MLflow runs. No deployment or test evaluation.')
+    candidate = comparison.iloc[0].to_dict()
+    candidate.update(split='validation', validation_sha256=provenance['validation']['sha256'])
+    (args.output / 'release_candidate.json').write_text(json.dumps(candidate, indent=2))
+    policy = json.loads(Path(__file__).with_name('quality_policy.json').read_text())
+    failures = check_candidate(candidate, policy)
+    if failures:
+        raise SystemExit('QUALITY GATE FAILED: ' + '; '.join(failures))
+    print('QUALITY GATE PASSED. Candidate saved; no deployment or test evaluation.')
 
 
 if __name__ == '__main__':

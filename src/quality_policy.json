@@ -1,0 +1,9 @@
+{
+  "baseline_run_id": "cw2-logistic-20261210-2",
+  "validation_sha256": "d453fcfa033d6ba808ddc7fe6122823c7e9e9e3b0e3d583fc66071d97f0a924d",
+  "minimum_metrics": {
+    "macro_f1": 0.5679478474039253,
+    "accuracy": 0.6556756756756756,
+    "top3_accuracy": 0.8141523341523341
+  }
+}
