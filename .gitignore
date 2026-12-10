@@ -18,4 +18,9 @@ models/
 
 data/noisy/*
 
-charts/*.png
+
+# Local CW2 experiment records and model artifacts
+results/
+mlruns/
+mlartifacts/
+catboost_info/

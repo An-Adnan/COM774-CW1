@@ -1,0 +1,18 @@
+name: cw2-routing-serving
+channels:
+- conda-forge
+dependencies:
+- python=3.12.16
+- pip
+- pip:
+  - mlflow==2.16.2
+  - pandas==2.2.3
+  - numpy==1.26.4
+  - scipy==1.14.1
+  - scikit-learn==1.5.2
+  - catboost==1.2.10
+  - cloudpickle==3.0.0
+  - joblib==1.4.2
+  - threadpoolctl==3.5.0
+  - azureml-inference-server-http==1.4.1
+  - azureml-ai-monitoring==1.0.0

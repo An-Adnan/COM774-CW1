@@ -1,0 +1,31 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+display_name: cw2-logistic
+experiment_name: incident-routing-cw2
+description: Train one routing candidate and evaluate on validation; no test scoring.
+code: ../src
+compute: azureml:cw2-cpu
+command: >-
+  python train.py
+  --data "${{inputs.data}}"
+  --models ${{inputs.model}}
+  --output "${{outputs.training_results}}"
+inputs:
+  data:
+    type: uri_folder
+    path: azureml:incidents-prepared:1
+    mode: download
+  model: logistic
+outputs:
+  training_results:
+    type: uri_folder
+    mode: upload
+environment:
+  # Built from environment.yaml; pinned to the verified image digest.
+  image: 35e23eca4a22409e93040f185046fa6d.azurecr.io/azureml/azureml_10273e3be9e67eb3dfa229686ca66cdd@sha256:4fe3a88d59c727eb54e37500b7491bb2f2209ec4b257b291e7ea1daf02b49804
+limits:
+  timeout: 3600
+tags:
+  coursework: CW2
+  target: assignment_group
+  evaluation: validation_only

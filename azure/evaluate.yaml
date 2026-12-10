@@ -1,0 +1,35 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+display_name: cw2-logistic-held-out-test
+experiment_name: incident-routing-cw2
+description: Final held-out evaluation of the frozen validation-selected logistic
+  model; no retraining.
+code: ../src
+compute: azureml:cw2-cpu
+command: python evaluate.py --data "${{inputs.data}}" --model "${{inputs.model}}"
+  --provenance "${{inputs.provenance}}" --output "${{outputs.evaluation}}"
+inputs:
+  data:
+    type: uri_folder
+    path: azureml:incidents-prepared:1
+    mode: download
+  model:
+    type: mlflow_model
+    path: azureml://datastores/workspaceartifactstore/paths/ExperimentRun/dcid.cw2-logistic-20261210-2/model/
+    mode: download
+  provenance:
+    type: uri_file
+    path: azureml://datastores/workspaceartifactstore/paths/ExperimentRun/dcid.cw2-logistic-20261210-2/data_provenance.json
+    mode: download
+outputs:
+  evaluation:
+    type: uri_folder
+    mode: upload
+environment:
+  image: 35e23eca4a22409e93040f185046fa6d.azurecr.io/azureml/azureml_10273e3be9e67eb3dfa229686ca66cdd@sha256:4fe3a88d59c727eb54e37500b7491bb2f2209ec4b257b291e7ea1daf02b49804
+limits:
+  timeout: 1800
+tags:
+  coursework: CW2
+  phase: final_test
+  retraining: 'false'

@@ -1,4 +1,3 @@
-"""Run the existing CW1 pipeline from a raw CSV, locally or in Azure."""
 import argparse
 import hashlib
 from pathlib import Path

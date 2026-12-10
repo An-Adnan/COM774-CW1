@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
+name: incidents-prepared
+version: "1"
+type: uri_folder
+path: ../data/processed
+description: CW1 prepared master and chronological CSV splits; training reads train and validation only, with test metadata checks.

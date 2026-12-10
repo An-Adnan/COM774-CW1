@@ -1,0 +1,17 @@
+name: cw2-azure-training
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - mlflow==2.16.2
+      - azureml-mlflow==1.62.0.post7
+      - pandas==2.2.3
+      - numpy==1.26.4
+      - scipy==1.14.1
+      - scikit-learn==1.5.2
+      - catboost==1.2.10
+      - cloudpickle==3.0.0
+      - joblib==1.4.2
+      - threadpoolctl==3.5.0

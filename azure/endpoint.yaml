@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineEndpoint.schema.json
+name: com774-routing-b01071332
+auth_mode: key
+description: CW2 support group routing demonstration endpoint.
+tags:
+  coursework: CW2

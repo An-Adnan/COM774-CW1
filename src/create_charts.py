@@ -1,6 +1,3 @@
-"""Create three slide charts from training records only. AI-assisted code.
-Run: .venv/Scripts/python.exe src/create_charts.py
-"""
 import hashlib
 from pathlib import Path
 

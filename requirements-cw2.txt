@@ -1,0 +1,10 @@
+# Local CW2 training environment (Python 3.14)
+pandas==3.1.0
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+mlflow==3.18.1
+catboost==1.2.10
+cloudpickle==3.1.2
+joblib==1.6.0
+threadpoolctl==3.7.0

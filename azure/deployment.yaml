@@ -1,0 +1,13 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: logistic-v1
+endpoint_name: com774-routing-b01071332
+model: azureml:incident-routing-logistic:1
+instance_type: Standard_DS2_v2
+instance_count: 1
+app_insights_enabled: true
+request_settings:
+  request_timeout_ms: 5000
+  max_concurrent_requests_per_instance: 1
+environment: azureml:cw2-routing-serving:1
+environment_variables:
+  MLFLOW_MODEL_FOLDER: model

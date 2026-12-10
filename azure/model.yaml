@@ -1,0 +1,12 @@
+$schema: https://azuremlschemas.azureedge.net/latest/model.schema.json
+name: incident-routing-logistic
+version: '1'
+type: mlflow_model
+path: runs:/cw2-logistic-20261210-2/model/
+description: Frozen logistic routing model selected by validation macro-F1 and evaluated
+  without retraining.
+tags:
+  training_run: cw2-logistic-20261210-2
+  test_run: cw2-logistic-test-20261210-1
+  selection_metric: validation_macro_f1
+  model_sha256: 7c7765e49788317eb2e93ad382060730af481639e82285d7f16d6b7b5f94b89f

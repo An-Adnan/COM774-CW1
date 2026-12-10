@@ -1,0 +1,23 @@
+{
+  "input_data": {
+    "columns": [
+      "category",
+      "subcategory",
+      "u_symptom",
+      "contact_type",
+      "location"
+    ],
+    "index": [
+      0
+    ],
+    "data": [
+      [
+        "Category 55",
+        "Subcategory 170",
+        "Symptom 72",
+        "Phone",
+        "Location 143"
+      ]
+    ]
+  }
+}
