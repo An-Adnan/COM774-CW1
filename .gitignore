@@ -24,3 +24,5 @@ results/
 mlruns/
 mlartifacts/
 catboost_info/
+
+.venv-loadtest/

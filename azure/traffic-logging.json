@@ -1,0 +1,6 @@
+[
+  {
+    "category": "AmlOnlineEndpointTrafficLog",
+    "enabled": true
+  }
+]

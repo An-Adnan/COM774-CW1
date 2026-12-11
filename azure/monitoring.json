@@ -1,0 +1,513 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "resources": [
+    {
+      "type": "Microsoft.Portal/dashboards",
+      "apiVersion": "2020-09-01-preview",
+      "name": "com774-routing-monitoring",
+      "location": "spaincentral",
+      "tags": {
+        "hidden-title": "COM774 - Incident routing monitoring",
+        "coursework": "CW2"
+      },
+      "properties": {
+        "lenses": [
+          {
+            "order": 0,
+            "parts": [
+              {
+                "metadata": {
+                  "inputs": [],
+                  "settings": {
+                    "content": {
+                      "settings": {
+                        "content": "**Incident routing endpoint:** com774-routing-b01071332 / logistic-v1. One DS2_v2 instance, two workers. Missing metric samples are not zero; select a historical range to review load tests.",
+                        "title": ""
+                      }
+                    }
+                  },
+                  "type": "Extension/HubsExtension/PartType/MarkdownPart"
+                },
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "colSpan": 16,
+                  "rowSpan": 1
+                }
+              },
+              {
+                "metadata": {
+                  "inputs": [
+                    {
+                      "isOptional": true,
+                      "name": "options"
+                    },
+                    {
+                      "isOptional": true,
+                      "name": "sharedTimeRange"
+                    }
+                  ],
+                  "settings": {
+                    "content": {
+                      "options": {
+                        "chart": {
+                          "filterCollection": {
+                            "filters": []
+                          },
+                          "metrics": [
+                            {
+                              "aggregationType": 4,
+                              "metricVisualization": {
+                                "displayName": "Requests/min",
+                                "resourceDisplayName": "logistic-v1"
+                              },
+                              "name": "RequestsPerMinute",
+                              "namespace": "microsoft.machinelearningservices/workspaces/onlineendpoints",
+                              "resourceMetadata": {
+                                "id": "/subscriptions/a76f6fab-3212-4f88-9e9b-e490af336b2e/resourceGroups/practical6/providers/Microsoft.MachineLearningServices/workspaces/COM774-CW2/onlineEndpoints/com774-routing-b01071332",
+                                "resourceGroup": "practical6"
+                              }
+                            }
+                          ],
+                          "title": "Request volume (requests/min)",
+                          "titleKind": 1,
+                          "visualization": {
+                            "axisVisualization": {
+                              "x": {
+                                "axisType": 2,
+                                "isVisible": true
+                              },
+                              "y": {
+                                "axisType": 1,
+                                "isVisible": true
+                              }
+                            },
+                            "chartType": 2,
+                            "disablePinning": true,
+                            "legendVisualization": {
+                              "hideHoverCard": false,
+                              "hideLabelNames": true,
+                              "isVisible": true,
+                              "position": 2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "type": "Extension/HubsExtension/PartType/MonitorChartPart"
+                },
+                "position": {
+                  "x": 0,
+                  "y": 1,
+                  "colSpan": 8,
+                  "rowSpan": 3
+                }
+              },
+              {
+                "metadata": {
+                  "inputs": [
+                    {
+                      "isOptional": true,
+                      "name": "options"
+                    },
+                    {
+                      "isOptional": true,
+                      "name": "sharedTimeRange"
+                    }
+                  ],
+                  "settings": {
+                    "content": {
+                      "options": {
+                        "chart": {
+                          "filterCollection": {
+                            "filters": []
+                          },
+                          "metrics": [
+                            {
+                              "aggregationType": 4,
+                              "metricVisualization": {
+                                "displayName": "P50 latency",
+                                "resourceDisplayName": "logistic-v1"
+                              },
+                              "name": "RequestLatency_P50",
+                              "namespace": "microsoft.machinelearningservices/workspaces/onlineendpoints",
+                              "resourceMetadata": {
+                                "id": "/subscriptions/a76f6fab-3212-4f88-9e9b-e490af336b2e/resourceGroups/practical6/providers/Microsoft.MachineLearningServices/workspaces/COM774-CW2/onlineEndpoints/com774-routing-b01071332",
+                                "resourceGroup": "practical6"
+                              }
+                            },
+                            {
+                              "aggregationType": 4,
+                              "metricVisualization": {
+                                "displayName": "P95 latency",
+                                "resourceDisplayName": "logistic-v1"
+                              },
+                              "name": "RequestLatency_P95",
+                              "namespace": "microsoft.machinelearningservices/workspaces/onlineendpoints",
+                              "resourceMetadata": {
+                                "id": "/subscriptions/a76f6fab-3212-4f88-9e9b-e490af336b2e/resourceGroups/practical6/providers/Microsoft.MachineLearningServices/workspaces/COM774-CW2/onlineEndpoints/com774-routing-b01071332",
+                                "resourceGroup": "practical6"
+                              }
+                            }
+                          ],
+                          "title": "Reported P50 / P95 latency (ms)",
+                          "titleKind": 1,
+                          "visualization": {
+                            "axisVisualization": {
+                              "x": {
+                                "axisType": 2,
+                                "isVisible": true
+                              },
+                              "y": {
+                                "axisType": 1,
+                                "isVisible": true
+                              }
+                            },
+                            "chartType": 2,
+                            "disablePinning": true,
+                            "legendVisualization": {
+                              "hideHoverCard": false,
+                              "hideLabelNames": true,
+                              "isVisible": true,
+                              "position": 2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "type": "Extension/HubsExtension/PartType/MonitorChartPart"
+                },
+                "position": {
+                  "x": 8,
+                  "y": 1,
+                  "colSpan": 8,
+                  "rowSpan": 3
+                }
+              },
+              {
+                "metadata": {
+                  "inputs": [
+                    {
+                      "isOptional": true,
+                      "name": "options"
+                    },
+                    {
+                      "isOptional": true,
+                      "name": "sharedTimeRange"
+                    }
+                  ],
+                  "settings": {
+                    "content": {
+                      "options": {
+                        "chart": {
+                          "filterCollection": {
+                            "filters": []
+                          },
+                          "metrics": [
+                            {
+                              "aggregationType": 4,
+                              "metricVisualization": {
+                                "displayName": "CPU %",
+                                "resourceDisplayName": "logistic-v1"
+                              },
+                              "name": "CpuUtilizationPercentage",
+                              "namespace": "microsoft.machinelearningservices/workspaces/onlineendpoints/deployments",
+                              "resourceMetadata": {
+                                "id": "/subscriptions/a76f6fab-3212-4f88-9e9b-e490af336b2e/resourceGroups/practical6/providers/Microsoft.MachineLearningServices/workspaces/COM774-CW2/onlineEndpoints/com774-routing-b01071332/deployments/logistic-v1",
+                                "resourceGroup": "practical6"
+                              }
+                            },
+                            {
+                              "aggregationType": 4,
+                              "metricVisualization": {
+                                "displayName": "Memory %",
+                                "resourceDisplayName": "logistic-v1"
+                              },
+                              "name": "CpuMemoryUtilizationPercentage",
+                              "namespace": "microsoft.machinelearningservices/workspaces/onlineendpoints/deployments",
+                              "resourceMetadata": {
+                                "id": "/subscriptions/a76f6fab-3212-4f88-9e9b-e490af336b2e/resourceGroups/practical6/providers/Microsoft.MachineLearningServices/workspaces/COM774-CW2/onlineEndpoints/com774-routing-b01071332/deployments/logistic-v1",
+                                "resourceGroup": "practical6"
+                              }
+                            }
+                          ],
+                          "title": "CPU and memory utilisation (%)",
+                          "titleKind": 1,
+                          "visualization": {
+                            "axisVisualization": {
+                              "x": {
+                                "axisType": 2,
+                                "isVisible": true
+                              },
+                              "y": {
+                                "axisType": 1,
+                                "isVisible": true
+                              }
+                            },
+                            "chartType": 2,
+                            "disablePinning": true,
+                            "legendVisualization": {
+                              "hideHoverCard": false,
+                              "hideLabelNames": true,
+                              "isVisible": true,
+                              "position": 2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "type": "Extension/HubsExtension/PartType/MonitorChartPart"
+                },
+                "position": {
+                  "x": 0,
+                  "y": 4,
+                  "colSpan": 8,
+                  "rowSpan": 3
+                }
+              },
+              {
+                "metadata": {
+                  "filters": {
+                    "statusCode": {
+                      "model": {
+                        "operator": "equals",
+                        "values": [
+                          "429"
+                        ]
+                      }
+                    }
+                  },
+                  "inputs": [
+                    {
+                      "isOptional": true,
+                      "name": "options"
+                    },
+                    {
+                      "isOptional": true,
+                      "name": "sharedTimeRange"
+                    }
+                  ],
+                  "settings": {
+                    "content": {
+                      "options": {
+                        "chart": {
+                          "filterCollection": {
+                            "filters": [
+                              {
+                                "key": "statusCode",
+                                "operator": 0,
+                                "values": [
+                                  "429"
+                                ]
+                              }
+                            ]
+                          },
+                          "metrics": [
+                            {
+                              "aggregationType": 4,
+                              "metricVisualization": {
+                                "displayName": "HTTP 429 requests/min",
+                                "resourceDisplayName": "logistic-v1"
+                              },
+                              "name": "RequestsPerMinute",
+                              "namespace": "microsoft.machinelearningservices/workspaces/onlineendpoints",
+                              "resourceMetadata": {
+                                "id": "/subscriptions/a76f6fab-3212-4f88-9e9b-e490af336b2e/resourceGroups/practical6/providers/Microsoft.MachineLearningServices/workspaces/COM774-CW2/onlineEndpoints/com774-routing-b01071332",
+                                "resourceGroup": "practical6"
+                              }
+                            }
+                          ],
+                          "title": "Throttled requests (HTTP 429 / min)",
+                          "titleKind": 1,
+                          "visualization": {
+                            "axisVisualization": {
+                              "x": {
+                                "axisType": 2,
+                                "isVisible": true
+                              },
+                              "y": {
+                                "axisType": 1,
+                                "isVisible": true
+                              }
+                            },
+                            "chartType": 2,
+                            "disablePinning": true,
+                            "legendVisualization": {
+                              "hideHoverCard": false,
+                              "hideLabelNames": true,
+                              "isVisible": true,
+                              "position": 2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "type": "Extension/HubsExtension/PartType/MonitorChartPart"
+                },
+                "position": {
+                  "x": 8,
+                  "y": 4,
+                  "colSpan": 8,
+                  "rowSpan": 3
+                }
+              },
+              {
+                "metadata": {
+                  "inputs": [],
+                  "settings": {
+                    "content": {
+                      "settings": {
+                        "content": "**Warning rules:** HTTP 429 average requests/min > 0, or average reported p95 > 500 ms over 5 minutes; checked every minute. **Portal-only:** no email/SMS configured. Coursework thresholds, not business SLAs.",
+                        "title": ""
+                      }
+                    }
+                  },
+                  "type": "Extension/HubsExtension/PartType/MarkdownPart"
+                },
+                "position": {
+                  "x": 0,
+                  "y": 7,
+                  "colSpan": 16,
+                  "rowSpan": 1
+                }
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "model": {
+            "filterLocale": {
+              "value": "fr-fr"
+            },
+            "filters": {
+              "value": {
+                "MsPortalFx_TimeRange": {
+                  "displayCache": {
+                    "name": "Heure UTC",
+                    "value": "Last hour"
+                  },
+                  "model": {
+                    "format": "utc",
+                    "granularity": "auto",
+                    "relative": "1h"
+                  }
+                }
+              }
+            },
+            "timeRange": {
+              "type": "MsPortalFx.Composition.Configuration.ValueTypes.TimeRange",
+              "value": {
+                "relative": {
+                  "duration": 1,
+                  "timeUnit": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Insights/metricAlerts",
+      "apiVersion": "2018-03-01",
+      "name": "cw2-routing-throttling",
+      "location": "global",
+      "tags": {
+        "coursework": "CW2"
+      },
+      "properties": {
+        "description": "Coursework early-warning rule: any sampled throttled traffic over five minutes. Portal alerts only; no notification action group.",
+        "severity": 2,
+        "enabled": true,
+        "scopes": [
+          "/subscriptions/a76f6fab-3212-4f88-9e9b-e490af336b2e/resourceGroups/practical6/providers/Microsoft.MachineLearningServices/workspaces/COM774-CW2/onlineEndpoints/com774-routing-b01071332"
+        ],
+        "evaluationFrequency": "PT1M",
+        "windowSize": "PT5M",
+        "autoMitigate": true,
+        "criteria": {
+          "odata.type": "Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria",
+          "allOf": [
+            {
+              "name": "threshold",
+              "criterionType": "StaticThresholdCriterion",
+              "metricName": "RequestsPerMinute",
+              "metricNamespace": "Microsoft.MachineLearningServices/workspaces/onlineEndpoints",
+              "operator": "GreaterThan",
+              "threshold": 0,
+              "timeAggregation": "Average",
+              "dimensions": [
+                {
+                  "name": "deployment",
+                  "operator": "Include",
+                  "values": [
+                    "logistic-v1"
+                  ]
+                },
+                {
+                  "name": "statusCode",
+                  "operator": "Include",
+                  "values": [
+                    "429"
+                  ]
+                }
+              ],
+              "skipMetricValidation": false
+            }
+          ]
+        },
+        "actions": []
+      }
+    },
+    {
+      "type": "Microsoft.Insights/metricAlerts",
+      "apiVersion": "2018-03-01",
+      "name": "cw2-routing-latency",
+      "location": "global",
+      "tags": {
+        "coursework": "CW2"
+      },
+      "properties": {
+        "description": "Coursework latency rule: average reported p95 above 500ms over five minutes; not an SLA. Portal alerts only.",
+        "severity": 2,
+        "enabled": true,
+        "scopes": [
+          "/subscriptions/a76f6fab-3212-4f88-9e9b-e490af336b2e/resourceGroups/practical6/providers/Microsoft.MachineLearningServices/workspaces/COM774-CW2/onlineEndpoints/com774-routing-b01071332"
+        ],
+        "evaluationFrequency": "PT1M",
+        "windowSize": "PT5M",
+        "autoMitigate": true,
+        "criteria": {
+          "odata.type": "Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria",
+          "allOf": [
+            {
+              "name": "threshold",
+              "criterionType": "StaticThresholdCriterion",
+              "metricName": "RequestLatency_P95",
+              "metricNamespace": "Microsoft.MachineLearningServices/workspaces/onlineEndpoints",
+              "operator": "GreaterThan",
+              "threshold": 500,
+              "timeAggregation": "Average",
+              "dimensions": [
+                {
+                  "name": "deployment",
+                  "operator": "Include",
+                  "values": [
+                    "logistic-v1"
+                  ]
+                }
+              ],
+              "skipMetricValidation": false
+            }
+          ]
+        },
+        "actions": []
+      }
+    }
+  ]
+}

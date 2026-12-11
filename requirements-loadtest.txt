@@ -1,0 +1,2 @@
+# Isolated Python 3.12 load-testing environment.
+locust==2.47.0
